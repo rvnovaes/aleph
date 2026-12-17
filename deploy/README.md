@@ -54,14 +54,7 @@ backup correspondente; não reverta o banco automaticamente nem use down -v.
 
 - Timer do servidor: 06:00 UTC (03:00 em Brasília), retenção das três cópias completas mais recentes.
 - Backup inclui pg_dump, mídia, ambiente e Compose; requer armazenamento privado.
-- `scripts/fetch-production-backup.sh` copia via SSH para backups/production local.
-- A cópia local é cumulativa, sem apagar backups já recebidos.
 - A base local é preservada, mas passa a ser desenvolvimento após a migração.
-
-Para agendar a cópia externa nesta estação:
-`ansible-playbook deploy/ansible/backup-client.yml`.
-O timer de usuário roda às 06:30 UTC e recupera execuções perdidas ao voltar.
-A cópia depende desta máquina estar ligada, com sessão de usuário e SSH disponíveis.
 
 Depois de um workflow aprovado, `scripts/pin-production-release.py <SHA-completo>`
 atualiza os digests de backend/web nas variáveis privadas, sem tocar nos segredos.
